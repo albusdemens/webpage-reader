@@ -29,3 +29,17 @@ Open **http://localhost:5000** in your browser.
 2. Frontend POSTs to `/asciifi` with `{"url": "..."}`
 3. Backend fetches the page and converts it to plain text (w3m preferred, with fallbacks)
 4. Result is displayed in a scrollable terminal window with the page title in the title bar
+
+## Chrome Extension
+
+The `extension/` folder contains a Chrome extension that ASCIIfies any page you're viewing — no server needed.
+
+### Install
+
+1. Open `chrome://extensions/`
+2. Enable **Developer mode**
+3. Click **Load unpacked** and select the `extension/` folder
+
+### Usage
+
+Click the ASCIIfi icon in your toolbar on any webpage. A new tab opens with the page content in the Ubuntu terminal viewer.
