@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magasin - #452: NYFW Days 4 + 5</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0a;
+    color: #c0c0c0;
+    font-family: 'Courier New', 'Fira Code', 'Cascadia Mono', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 20px;
+    max-width: 90ch;
+    margin: 0 auto;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  pre { margin: 0; white-space: pre; font-family: inherit; font-size: inherit; line-height: inherit; }
+  section { margin: 8px 0; }
+
+  .green       { color: #25BD65; text-shadow: 0 0 5px rgba(37, 189, 101, 0.3); }
+  .bright-green{ color: #3DFF8A; text-shadow: 0 0 8px rgba(61, 255, 138, 0.4); }
+  .dim         { color: #555555; }
+  .white       { color: #f0f0f0; }
+  .gold        { color: #D4A843; text-shadow: 0 0 4px rgba(212, 168, 67, 0.2); }
+  .pink        { color: #E8789A; }
+  .cyan        { color: #5BC4BF; }
+  .red         { color: #C44040; }
+  .magenta     { color: #B266CC; text-shadow: 0 0 5px rgba(178, 102, 204, 0.3); }
+  .bold        { font-weight: bold; }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 5px rgba(37, 189, 101, 0.3); }
+    50%      { text-shadow: 0 0 12px rgba(37, 189, 101, 0.6), 0 0 20px rgba(37, 189, 101, 0.2); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cursor::after { content: '\2588'; animation: blink 1s step-start infinite; color: #25BD65; }
+  .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+  .fade-in { animation: fadeInUp 0.6s ease-out both; }
+  .fade-in-1  { animation-delay: 0.1s; }
+  .fade-in-2  { animation-delay: 0.2s; }
+  .fade-in-3  { animation-delay: 0.3s; }
+  .fade-in-4  { animation-delay: 0.4s; }
+  .fade-in-5  { animation-delay: 0.5s; }
+  .fade-in-6  { animation-delay: 0.6s; }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  ::selection { background: #25BD65; color: #0a0a0a; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #25BD65; }
+</style>
+</head>
+<body>
+
+<section class="fade-in fade-in-1">
+<pre>
+<span class="dim">══════════════════════════════════════════════════════════════════════════════════════</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-1">
+<pre>
+<span class="green bold glow-pulse">    ___  ___                        _
+    |  \/  |                       (_)
+    | .  . | __ _  __ _  __ _ ___  _ _ __
+    | |\/| |/ _` |/ _` |/ _` / __|| | '_ \
+    | |  | | (_| | (_| | (_| \__ \| | | | |
+    \_|  |_/\__,_|\__, |\__,_|___/|_|_| |_|
+                   __/ |
+                  |___/</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-2">
+<pre>
+<span class="dim">             - - - - - - - - - - - - - - - - - - -</span>
+<span class="white">              It's a store. It's a magazine.</span>
+<span class="green">            (It's a fashion shopping newsletter.)</span>
+<span class="dim">             - - - - - - - - - - - - - - - - - - -</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-2">
+<pre>
+<span class="dim">         _.-._.-._.-._.-._.-._.-._.-._.-._.-._.-._.-._.-.
+        |                                               |
+        `---. .---. .---. .---. .---. .---. .---. .---'
+             |     |     |     |     |     |     |
+             V     V     V     V     V     V     V</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-3">
+<pre>
+<span class="dim">  ╔════════════════════════════════════════════════════════════════════════════╗
+  ║</span>                                                                            <span class="dim">║</span>
+  <span class="dim">║</span>                    <span class="gold bold"># 4 5 2</span>                                                 <span class="dim">║</span>
+  <span class="dim">║</span>    <span class="white bold">452: NYFW Days 4 + 5 / Fashion's strange addiction</span>    <span class="dim">║</span>
+  <span class="dim">║</span>                                                                            <span class="dim">║</span>
+<span class="dim">  ╚════════════════════════════════════════════════════════════════════════════╝</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-3">
+<pre>
+<span class="cyan">  Prince's $27,000 Versace walking stick, "newsletter shoes," personal circuit boards.</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-4">
+<pre>
+<span class="dim">  ┌────────────────────────────────────────────────────────────────────────────┐
+  │</span>  <span class="white">laura reilly</span>                                          <span class="dim">Feb 16, 2026         │
+  └────────────────────────────────────────────────────────────────────────────┘</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-4">
+<pre>
+<span class="dim">  - - - - - - - - - - - -</span><span class="green">&gt;8</span><span class="dim">- - - - - - - - - - - - - - - - - - - - - - - - - -</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-4">
+<pre>
+  Magasin’s pop-up Fashion Week newsletter-within-a-newsletter, where we
+  go on the ground to suss out hot shopping gossip from scenes of
+  interest: New York Fashion Week, Days 4 + 5.
+</pre>
+</section>
+
+<section class="fade-in fade-in-4">
+<pre>
+<span class="green bold">  Weather report</span>
+</pre>
+<pre>
+<span class="dim">         ┌─────────────────────────┐
+         │</span>   <span class="white bold">NEW YORK CITY</span>         <span class="dim">│
+         │</span>      <span class="dim">.-~~~-.</span>            <span class="dim">│
+         │</span>    <span class="dim">.~       ~.</span>          <span class="dim">│
+         │</span>   <span class="dim">(  CLOUDY   )</span>         <span class="dim">│
+         │</span>    <span class="dim">`~.     .~'</span>          <span class="dim">│
+         │</span>       <span class="dim">`-~-'</span>             <span class="dim">│
+         │</span>      <span class="red bold">39</span><span class="dim">ºF / 4º C</span>         <span class="dim">│
+         └─────────────────────────┘</span>
+</pre>
+<pre>
+
+</pre>
+</section>
+
+<section class="fade-in fade-in-5">
+<pre>
+<span class="dim">  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                              </span><span class="gold">* * * * *</span><span class="dim">
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-5">
+<pre>
+<span class="green">                                   ,;,
+                                  (o o)
+                               ooO--(_)--Ooo
+                                  \   /
+                                   | |
+                                 .'   `.
+                               .'  / \  `.
+                             .'   /   \   `.
+                           .'    /     \    `.
+                          '----./       \.----'
+                               |         |
+                               |         |
+                               |         |
+                              /           \
+                             /             \
+                            '               `</span>
+</pre>
+<pre>
+<span class="dim">                     Calvin, Lippes, Fforme, Kallmeyer</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-5">
+<pre>
+<span class="green bold">  ├──────────────────────── FASHION WEEK ITINERARY ────────────────────────┤</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-5">
+<pre>
+<span class="dim">  ┌─────────────┐</span>
+  <span class="dim">│</span>  <span class="gold bold">FEB 13 THU</span> <span class="dim">│</span>
+  <span class="dim">└──────┬──────┘</span>
+         <span class="dim">│</span>
+<span class="dim">         ├──</span>  <span class="green">11a Theory preview</span>
+<span class="dim">         │</span>    Peak suiting separates with the most “can’t believe it’s
+<span class="dim">         │</span>    faux” fur gilets. Purple is definitely the color of the
+<span class="dim">         │</span>    season. - Maya Kotomori
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">12p Calvin Klein Collection show</span>
+<span class="dim">         │</span>    three seasons in, and I’m starting to recognize The CKC
+<span class="dim">         │</span>    silhouette: broad-shouldered, past-fingertips jacket
+<span class="dim">         │</span>    lengths, very flat lapels. A surprising red rubber trench
+<span class="dim">         │</span>    and Elmo-sleeved coat joined the suiting this season.
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">1p Dôen preview</span>
+<span class="dim">         │</span>    held at the Chelsea Hotel, a perfect setting for digging
+<span class="dim">         │</span>    through trunks of manicolored silk slips.
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">1p Adam Lippes preview</span>
+<span class="dim">         │</span>    inspired by vintage sports cars, the collection is as slick
+<span class="dim">         │</span>    as it is gilded glamour, featuring hand-painted sequin
+<span class="dim">         │</span>    frocks, glossed python skin separates, and sumptuous coats.
+<span class="dim">         │</span>    - Maya Kotomori
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">2p Fforme show</span>
+<span class="dim">         │</span>    yet again, a top two or three show for me from the season.
+<span class="dim">         │</span>    It was some version of “give the people what they want”
+<span class="dim">         │</span>    (pony hair, fur-like shearling, crushed velvet) and “doing
+<span class="dim">         │</span>    it our way” (fabric manipulation, utilitarian flourishes).
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">3p 7 For All Mankind show</span>
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">3:30p Heirlome preview</span>
+<span class="dim">         │</span>    inspired by the Peruvian prints, the silhouette is that of
+<span class="dim">         │</span>    an elongated bubble hem: accordion textures done in silks,
+<span class="dim">         │</span>    cashmeres, and slinky separates. - Maya Kotomori
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">4:30p Simkhai preview</span>
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">5p Kallmeyer show</span>
+<span class="dim">         │</span>    matador pants, old Prada patent bags, crushed satin heels,
+<span class="dim">         │</span>    chin-strap trenches…a show full of pieces I need in my
+<span class="dim">         │</span>    closet like yesterday! Does the current “neither just work
+<span class="dim">         │</span>    nor just play” wardrobe thing so perfectly.
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">7p Cafe Kallmeyer after-party at Sloane’s at The Manner</span>
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">9p Pre-party dinner at Sartianos</span>
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">10p Emily Dawn Long disco at (SUB)MERCER</span>
+<span class="dim">         │</span>
+</pre>
+</section>
+
+<section>
+<pre>
+<span class="dim">                     Eckhaus, Khaite, Bemelmans</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-5">
+<pre>
+<span class="dim">  ┌─────────────┐</span>
+  <span class="dim">│</span>  <span class="gold bold">FEB 14 FRI</span> <span class="dim">│</span>
+  <span class="dim">└──────┬──────┘</span>
+         <span class="dim">│</span>
+<span class="dim">         ├──</span>  <span class="green">12p Altuzarra show</span>
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">5p Eckhaus Latta show</span>
+<span class="dim">         │</span>    top three! The leather jacket and pants ensemble would look
+<span class="dim">         │</span>    great on me.
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">7p Khaite show</span>
+<span class="dim">         │</span>    all bangers all the time. I’m sharing my Future Shoppers
+<span class="dim">         │</span>    selects next send, so I’ll reserve my pre-spend thoughts
+<span class="dim">         │</span>    until then. For now, what I will comment on is the show
+<span class="dim">         │</span>    production (by Griffin Franzen, Prodject, and Vincent de
+<span class="dim">         │</span>    Belleval) that blew everything else from the week out of
+<span class="dim">         │</span>    the water. I only opened my mail this morning, but the
+<span class="dim">         │</span>    physical invite was a circuit board with a single battery
+<span class="dim">         │</span>    that when turned on spelled out KHAITE NEW YORK CITY. Next
+<span class="dim">         │</span>    level.
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">8p MyTheresa and Khaite cocktail with performance by Hamilton Leithauser at Bemelmans Bar</span>
+<span class="dim">         │</span>
+<span class="dim">         ├──</span>  <span class="green">8p Gabe Gordon show</span>
+<span class="dim">         │</span>    Tonya Harding-level ice skating references with some
+<span class="dim">         │</span>    crinoline-layered buffalo check tunics, and an array of
+<span class="dim">         │</span>    cheeky printed knits. - Maya Kotomori
+<span class="dim">         │</span>
+         <span class="dim">V</span>
+</pre>
+</section>
+
+<section>
+<pre>
+<span class="dim">  some skips</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-5">
+<pre>
+<span class="dim">  - - - - - - - - - - - -</span><span class="green">&gt;8</span><span class="dim">- - - - - - - - - - - - - - - - - - - - - - - - - -</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-6">
+<pre>
+<span class="green bold">  ├────────────────────────── OUTFIT RUNDOWN ──────────────────────────┤</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-6">
+<pre>
+<span class="dim">  ┌────────────────────────────────────────────────────────────────────────────┐
+  │</span>                                                                            <span class="dim">│</span>
+  <span class="dim">│</span>    <span class="white bold">AM</span>                                                                      <span class="dim">│</span>
+  <span class="dim">│</span>                                                                            <span class="dim">│</span>
+        Bally Leather Jacket (similar from Salon 1884, $1,836 [S:$4,590:S])
+        Kallmeyer Mollie Button Down in Linen Viscose, $765
+        Kallmeyer Emilee Pencil Skirt in Linen Viscose, $640
+        Connor McKnight The Mixed Bag, $750
+        Toteme Downtown Boots, $1,200
+  <span class="dim">│</span>                                                                            <span class="dim">│</span>
+<span class="dim">  └────────────────────────────────────────────────────────────────────────────┘</span>
+</pre>
+</section>
+
+<section>
+<pre>
+<span class="dim">  ---o~~~~~~~~~~~~~~~~~~~~o---</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-6">
+<pre>
+<span class="dim">  ┌────────────────────────────────────────────────────────────────────────────┐
+  │</span>                                                                            <span class="dim">│</span>
+  <span class="dim">│</span>    <span class="white bold">PM</span>                                                                      <span class="dim">│</span>
+  <span class="dim">│</span>                                                                            <span class="dim">│</span>
+        Emily Dawn Long Heart Brooch, coming soon
+        Schostal Tank Top, $55
+        Still Here Life Jean, $280
+        The Row Black &amp; Beige Mesh Tall Boots, $1,190 [S:$1,700:S]
+        Kallmeyer Sora Beaded Belt in Silver (as necklace), $485
+        Sarah Eisman Studio Lith Pod Drop Pendant, $9,350
+  <span class="dim">│</span>                                                                            <span class="dim">│</span>
+<span class="dim">  └────────────────────────────────────────────────────────────────────────────┘</span>
+</pre>
+</section>
+
+<section>
+<pre>
+<span class="dim">  ---o~~~~~~~~~~~~~~~~~~~~o---</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-6">
+<pre>
+<span class="dim">  ┌────────────────────────────────────────────────────────────────────────────┐
+  │</span>                                                                            <span class="dim">│</span>
+  <span class="dim">│</span>    <span class="white bold">PM (next day)</span>                                                             <span class="dim">│</span>
+  <span class="dim">│</span>                                                                            <span class="dim">│</span>
+        Uniqlo U Men’s Car Coat (on resale, $121)
+        Keigan Burgundy Leather Jacket ( similar from Atorie, $325)
+        Rubirosa Button-Down Shirt, $340 (similar from Comme Si, $275)
+        Olga Basha Sal Jeans, $490
+        Khaite Lori Squared Bag, $1,980
+        Toteme The Slim Leather Knee-High-Boots, $791 [S:$1,130:S]
+        Maximum Henry Wide Standard Belt, $160
+  <span class="dim">│</span>                                                                            <span class="dim">│</span>
+<span class="dim">  └────────────────────────────────────────────────────────────────────────────┘</span>
+</pre>
+</section>
+
+<section>
+<pre>
+<span class="dim">  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .</span>
+</pre>
+<pre>
+<span class="green">       __          __          __          __          __
+      /  `.       /  `.       /  `.       /  `.       /  `.
+  ___/    |   ___/    |   ___/    |   ___/    |   ___/    |
+ |________|  |________|  |________|  |________|  |________|
+      \  |        \  |        \  |        \  |        \  |
+       |_|         |_|         |_|         |_|         |_|</span>
+</pre>
+<pre>
+<span class="dim">  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-6">
+<pre>
+<span class="green bold">  ├───────────────────────── SHOPPING GOSSIP ─────────────────────────┤</span>
+</pre>
+<pre>
+<span class="dim">                     Khaite, Zoe Latta, Khaite, Prince</span>
+</pre>
+</section>
+
+<section class="fade-in fade-in-6">
+<pre>
+
+    <span class="pink">*</span>   Like the “newsletter pants” and “Substack shorts” that came before, I
+        fear we now have a “newsletter shoe”: Chanel’s patent opera flats whose
+        immense investment opportunity I wrote about here, has revealed itself
+        as belonging to me (I wore mine on Tuesday), Becky Malinsky (wore hers
+        last night), and Courtney Grow (didn’t see her wearing them, but she
+        commented on Becky’s that she owns them as well). They’re going for
+        north of $2k on resale, but this Ezra Flats pair is a fair dupe and only
+        $345.
+
+    <span class="pink">*</span>   Some notable partners from the week’s show notes: Monastery skincare for
+        Kallmeyer (the social coverage was compelling); Fara Homidi makeup and
+        Swedish Stockings for Eckhaus Latta; T3 hair dryers and hair tools at
+        Proenza; NARS makeup at Tory Burch; Harry’s grooming at Public School;
+        and Gigi Burris hats in collaboration with TWP.
+
+    <span class="pink">*</span>   Those remarkable floating metal “straps” on dresses at the Fforme show
+        were made in collaboration with ANH Jewelry, the second collection
+        they’ve worked on together—last season’s included necklaces made of
+        violin horsehair.
+
+    <span class="pink">*</span>   Most Americans don’t anymore, but fashion people still smoke cigarettes.
+        They were everywhere this week: GWYN, Khaite, I saw beauty brand (!)
+        Sidia released its own…less compelling…custom branded cigarette packs.
+        Madewell offered them last season for it’s Alexa Chung collab party,
+        too. I have to wonder why? The “suppresses appetite” argument is less
+        convincing with GLP-1s available, so I imagine it’s because smoking is
+        nostalgic (I’m watching “Mad Men” and am physically overwhelmed thinking
+        about how much people used to burn through cigs). Everyone still wants
+        to have been a guest at Mary-Kate’s wedding. I also have to say this
+        because I get comments for every smoking mention: I am not advocating
+        for it! It’s not my business what other people do with their bodies.
+
+    <span class="pink">*</span>   Zoe Latta gave the designer wave after her show wearing a pair of red
+        Martiniano glove heels. One of us! One of us!
+
+    <span class="pink">*</span>   A ruffled Khaite dress from the runway reminded me of a pair of Hai
+        pants I have at home—crushed velvet with rows of dupion silk frills at
+        the hem. Inspired to wear them now with a bowtie, possibly as a belt.
+
+    <span class="pink">*</span>   I sadly missed Emilia Petrarca’s shopping afternoon at Versace, but I
+        caught up with her about it at the Eckhaus Latta show, where I learned
+        about a VIC who came in sporting a cane. Was it Versace? As evidenced by
+        this $27,000 version owned by Prince, they do exist…
+
+
+</pre>
+</section>
+
+<section>
+<pre>
+<span class="dim">══════════════════════════════════════════════════════════════════════════════════════</span>
+</pre>
+</section>
+
+<section>
+<pre>
+  Magasin may earn some money if you make a purchase through one of the
+  links above. If you liked this post from Magasin, why not share it?
+
+  <span class="green">Follow us on Instagram at @magasin.ltd</span>
+
+<span class="dim">                          (c) 2026 laura reilly
+                     Privacy · Terms · Collection notice</span>
+
+<span class="green">                              Made with &lt;3 in ASCII</span>
+<span class="dim">                        ~~~ thanks for reading, see you soon ~~~</span>
+</pre>
+</section>
+
+<section>
+<pre>
+  <span class="cursor"></span>
+</pre>
+</section>
+
+</body>
+</html>

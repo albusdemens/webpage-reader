@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCIIfi - Convert any webpage to ASCII</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- View 1: Input -->
+    <div class="view-input">
+        <div class="terminal-window">
+            <div class="terminal-titlebar">
+                <div class="terminal-titlebar-buttons">
+                    <span class="terminal-btn-close"></span>
+                    <span class="terminal-btn-minimize"></span>
+                    <span class="terminal-btn-maximize"></span>
+                </div>
+                <span class="terminal-title">user@asciifi: ~</span>
+            </div>
+            <div class="terminal-body">
+                <pre class="ascii-logo">
+     _    ____   ____ ___ ___ _____ _
+    / \  / ___| / ___|_ _|_ _|  ___(_)
+   / _ \ \___ \| |    | | | || |_  | |
+  / ___ \ ___) | |___ | | | ||  _| | |
+ /_/   \_\____/ \____|___|___|_|   |_|
+                </pre>
+                <p class="welcome-line dim">Paste a URL. Get the ASCII.</p>
+                <div class="input-line">
+                    <span class="terminal-prompt">user@asciifi:~$</span>
+                    <input type="text" class="terminal-input" id="url-input" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="submit-line">
+                    <button class="terminal-submit" id="submit-btn">[ ASCIIfi ]</button>
+                    <span class="dim help-text">Press Enter or click [ ASCIIfi ]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 2: Result -->
+    <div class="view-result hidden">
+        <div class="terminal-window">
+            <div class="terminal-titlebar">
+                <div class="terminal-titlebar-buttons">
+                    <span class="terminal-btn-close"></span>
+                    <span class="terminal-btn-minimize"></span>
+                    <span class="terminal-btn-maximize"></span>
+                </div>
+                <span class="terminal-title" id="result-title">user@asciifi: ~</span>
+            </div>
+            <div class="terminal-body">
+                <div class="loading" id="loading">
+                    <div class="loading-line" id="load-line-1"></div>
+                    <div class="loading-line" id="load-line-2"></div>
+                    <div class="loading-line" id="load-line-3"></div>
+                </div>
+                <pre class="ascii-output" id="ascii-output"></pre>
+                <div class="result-footer" id="result-footer" style="display:none;">
+                    <span class="terminal-prompt">user@asciifi:~$</span>
+                    <a href="#" class="new-link" id="new-btn">new</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var urlInput = document.getElementById('url-input');
+        var submitBtn = document.getElementById('submit-btn');
+        var viewInput = document.querySelector('.view-input');
+        var viewResult = document.querySelector('.view-result');
+        var loading = document.getElementById('loading');
+        var loadLine1 = document.getElementById('load-line-1');
+        var loadLine2 = document.getElementById('load-line-2');
+        var loadLine3 = document.getElementById('load-line-3');
+        var asciiOutput = document.getElementById('ascii-output');
+        var resultTitle = document.getElementById('result-title');
+        var resultFooter = document.getElementById('result-footer');
+        var newBtn = document.getElementById('new-btn');
+
+        urlInput.focus();
+
+        function showInputView() {
+            viewResult.classList.add('hidden');
+            viewInput.classList.remove('hidden');
+            urlInput.value = '';
+            urlInput.focus();
+            asciiOutput.textContent = '';
+            resultFooter.style.display = 'none';
+            loading.style.display = '';
+            loadLine1.textContent = '';
+            loadLine2.textContent = '';
+            loadLine3.textContent = '';
+        }
+
+        function showResultView(url) {
+            viewInput.classList.add('hidden');
+            viewResult.classList.remove('hidden');
+            resultTitle.textContent = 'ASCIIfi - ' + url;
+            asciiOutput.textContent = '';
+            resultFooter.style.display = 'none';
+            loading.style.display = '';
+            loadLine1.textContent = '';
+            loadLine2.textContent = '';
+            loadLine3.textContent = '';
+        }
+
+        function animateLoading(url, callback) {
+            setTimeout(function() {
+                loadLine1.textContent = '$ fetching ' + url + '...';
+            }, 200);
+            setTimeout(function() {
+                loadLine2.textContent = '$ converting to ASCII...';
+            }, 800);
+            setTimeout(function() {
+                loadLine3.textContent = '$ rendering...';
+                if (callback) callback();
+            }, 1400);
+        }
+
+        function submitURL() {
+            var url = urlInput.value.trim();
+            if (!url) return;
+
+            showResultView(url);
+
+            var fetchDone = false;
+            var animDone = false;
+            var responseText = null;
+            var responseError = null;
+
+            function tryRender() {
+                if (!fetchDone || !animDone) return;
+                loading.style.display = 'none';
+                if (responseError) {
+                    asciiOutput.textContent = '';
+                    var errEl = document.createElement('span');
+                    errEl.className = 'error-text';
+                    errEl.textContent = 'Error: ' + responseError;
+                    asciiOutput.appendChild(errEl);
+                } else {
+                    asciiOutput.textContent = responseText;
+                }
+                resultFooter.style.display = '';
+            }
+
+            animateLoading(url, function() {
+                animDone = true;
+                tryRender();
+            });
+
+            fetch('/asciifi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: url })
+            })
+            .then(function(res) {
+                return res.json().then(function(data) {
+                    if (!res.ok) {
+                        throw new Error(data.error || 'Request failed (' + res.status + ')');
+                    }
+                    return data;
+                });
+            })
+            .then(function(data) {
+                responseText = data.text;
+                if (data.title) {
+                    resultTitle.textContent = 'ASCIIfi — ' + data.title;
+                }
+                fetchDone = true;
+                tryRender();
+            })
+            .catch(function(err) {
+                responseError = err.message || 'Something went wrong';
+                fetchDone = true;
+                tryRender();
+            });
+        }
+
+        submitBtn.addEventListener('click', submitURL);
+
+        urlInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitURL();
+            }
+        });
+
+        newBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showInputView();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'l') {
+                e.preventDefault();
+                if (!viewResult.classList.contains('hidden')) {
+                    showInputView();
+                }
+            }
+        });
+    })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+/* ============================================================
+   ASCIIfi - Ubuntu Terminal Theme
+   ============================================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #1a0a14 0%, #0d0d0d 40%, #0a0f14 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #EEEEEC;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Terminal Window --- */
+.terminal-window {
+  width: 100%;
+  max-width: 820px;
+  border-radius: 10px 10px 6px 6px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Title Bar --- */
+.terminal-titlebar {
+  background: #300A24;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.terminal-titlebar-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.terminal-btn-close,
+.terminal-btn-minimize,
+.terminal-btn-maximize {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.terminal-btn-close {
+  background: #E95420;
+}
+
+.terminal-btn-minimize {
+  background: #F5C211;
+}
+
+.terminal-btn-maximize {
+  background: #4E9A06;
+}
+
+.terminal-btn-close:hover { background: #ff6e40; }
+.terminal-btn-minimize:hover { background: #ffe040; }
+.terminal-btn-maximize:hover { background: #6ec207; }
+
+.terminal-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #918a8d;
+  font-family: 'Ubuntu', 'Ubuntu Mono', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* --- Terminal Body --- */
+.terminal-body {
+  background: #2D0922;
+  padding: 20px 24px;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Scanline Overlay --- */
+.terminal-body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- ASCII Logo --- */
+.ascii-logo {
+  color: #4E9A06;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: pre;
+  text-align: center;
+  margin-bottom: 24px;
+  text-shadow: 0 0 8px rgba(78, 154, 6, 0.4);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* --- Prompt & Input --- */
+.terminal-prompt {
+  color: #4E9A06;
+  font-weight: bold;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  text-shadow: 0 0 5px rgba(78, 154, 6, 0.3);
+  white-space: nowrap;
+}
+
+.input-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #EEEEEC;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  font-size: 15px;
+  caret-color: #4E9A06;
+  padding: 2px 0;
+}
+
+.terminal-input::placeholder {
+  color: #555555;
+  font-style: normal;
+}
+
+.terminal-input:focus {
+  outline: none;
+}
+
+/* --- Submit Button --- */
+.terminal-submit {
+  background: transparent;
+  border: 1px solid #4E9A06;
+  color: #4E9A06;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  font-size: 14px;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+.terminal-submit:hover {
+  background: #4E9A06;
+  color: #2D0922;
+  text-shadow: none;
+  box-shadow: 0 0 12px rgba(78, 154, 6, 0.3);
+}
+
+.terminal-submit:active {
+  transform: scale(0.97);
+}
+
+.terminal-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Views --- */
+.view-input,
+.view-result {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- ASCII Output (Result) --- */
+.ascii-output {
+  white-space: pre;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #EEEEEC;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 60vh;
+  padding: 8px 0;
+  position: relative;
+  z-index: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #2D0922;
+}
+
+.ascii-output::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ascii-output::-webkit-scrollbar-track {
+  background: #2D0922;
+}
+
+.ascii-output::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+.ascii-output::-webkit-scrollbar-thumb:hover {
+  background: #4E9A06;
+}
+
+/* --- Back Button --- */
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #4E9A06;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-top: 16px;
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 5px rgba(78, 154, 6, 0.3);
+  transition: text-shadow 0.2s ease;
+}
+
+.back-btn:hover {
+  text-shadow: 0 0 12px rgba(78, 154, 6, 0.6);
+}
+
+/* --- Loading Animation --- */
+.loading {
+  color: #4E9A06;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  position: relative;
+  z-index: 2;
+}
+
+.loading::after {
+  content: '';
+  animation: loadingDots 1.5s steps(4, end) infinite;
+}
+
+@keyframes loadingDots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}
+
+/* --- Error Text --- */
+.error-text {
+  color: #E95420;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  text-shadow: 0 0 5px rgba(233, 84, 32, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Cursor Blink --- */
+.cursor::after {
+  content: '\2588';
+  color: #4E9A06;
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* --- Glow Pulse (logo) --- */
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 8px rgba(78, 154, 6, 0.4); }
+  50%      { text-shadow: 0 0 16px rgba(78, 154, 6, 0.7), 0 0 30px rgba(78, 154, 6, 0.2); }
+}
+
+/* --- Fade In --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Selection --- */
+::selection {
+  background: #4E9A06;
+  color: #2D0922;
+}
+
+/* --- Helper text (for welcome lines etc.) --- */
+.dim {
+  color: #555555;
+}
+
+.green {
+  color: #4E9A06;
+  text-shadow: 0 0 5px rgba(78, 154, 6, 0.3);
+}
+
+.white {
+  color: #EEEEEC;
+}
+
+/* --- Welcome / info lines --- */
+.welcome-line {
+  margin: 4px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Submit Line --- */
+.submit-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.help-text {
+  font-size: 13px;
+}
+
+/* --- Loading Lines --- */
+.loading-line {
+  margin: 4px 0;
+  min-height: 1.5em;
+  white-space: pre;
+}
+
+/* --- Result Footer --- */
+.result-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.new-link {
+  color: #4E9A06;
+  text-decoration: none;
+  font-family: 'Ubuntu Mono', 'Courier New', monospace;
+  cursor: pointer;
+  text-shadow: 0 0 5px rgba(78, 154, 6, 0.3);
+  transition: text-shadow 0.2s ease;
+}
+
+.new-link:hover {
+  text-shadow: 0 0 12px rgba(78, 154, 6, 0.6);
+  text-decoration: underline;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .terminal-window {
+    max-width: 100%;
+    border-radius: 0;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+
+  .terminal-titlebar {
+    border-radius: 0;
+  }
+
+  .terminal-body {
+    padding: 16px;
+    min-height: calc(100vh - 38px);
+  }
+
+  .ascii-logo {
+    font-size: 10px;
+  }
+
+  .ascii-output {
+    max-height: 70vh;
+    font-size: 12px;
+  }
+
+  .input-line {
+    flex-wrap: wrap;
+  }
+
+  .terminal-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ascii-logo {
+    font-size: 8px;
+  }
+
+  .terminal-body {
+    padding: 12px;
+  }
+
+  .ascii-output {
+    font-size: 11px;
+  }
+}
